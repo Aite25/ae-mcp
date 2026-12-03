@@ -236,7 +236,7 @@ function getMCPStatus() {
     folder: AEMCP.commandsFolder ? AEMCP.commandsFolder.fsName : null,
     processedCount: Object.keys(AEMCP.processedCommands).length,
     aeVersion: app.version,
-    project: app.project.file ? app.project.file.name : "Untitled"
+    project: app.project.file ? File.decode(app.project.file.name) : "Untitled"
   });
 }
 
