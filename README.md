@@ -16,6 +16,7 @@
 本仓库是 [ishu86/after-effects-mcp](https://github.com/ishu86/after-effects-mcp) 的 Windows 实测分支，
 在 **AE 2024 (24.6.2)** 上跑通全部 65 个工具，并修了一批上游的问题：
 
+- **CEP 面板 1.0.1** 在状态栏显示工程名时会解码文件名。打开 `专武系统.aep`，现在会看到 `Project: 专武系统.aep`。
 - **编码**：`host.jsx` 读写统一 UTF-8，非 ASCII 转义为 `\uXXXX`；`file-communicator` 对响应做一次 URL 解码 → 中文项目名 / 图层名不再乱码
 - **`get_layer_info`**：额外返回 effect 名称与参数值，排查特效参数不用再猜
 - **`get_keyframes`**：补齐 in/out temporal ease 的 `speed` / `influence`
@@ -74,6 +75,8 @@ npm run build
 ```batch
 scripts\install-cep.bat
 ```
+
+**Updating an existing panel:** Save your work and quit After Effects. From the repository root, run `git pull --ff-only`, then run the installer above for your OS. Relaunch After Effects and open **Window > Extensions > AE-MCP**. Open a saved project with a Chinese filename to verify the **Project** line.
 
 ### Step 3: Configure Your AI Assistant
 
@@ -286,8 +289,8 @@ AI Assistant (Claude)
 1. Verify debug mode is enabled (the install script does this automatically)
 2. Restart After Effects completely
 3. Check extension location:
-   - **macOS:** `~/Library/Application Support/Adobe/CEP/extensions/ae-mcp`
-   - **Windows:** `%APPDATA%\Adobe\CEP\extensions\ae-mcp`
+   - **macOS:** `~/Library/Application Support/Adobe/CEP/extensions/com.aemcp.panel`
+   - **Windows:** `%APPDATA%\Adobe\CEP\extensions\com.aemcp.panel`
 </details>
 
 <details>

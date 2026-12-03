@@ -236,6 +236,7 @@ ae-mcp-bundle/
 | 探针文件一直不 `.processed` | 面板在别的工作区被隐藏，或 CEP 没加载 | AE 里切回含面板的工作区；重启 AE |
 | 探针 `.processed` 但无 `.response` | 脚本执行抛错（ES3 语法/属性不存在） | 用 `$.writeln` 分段试；简化脚本重投 |
 | `Invalid JSON` 响应 | 文件带 BOM 或非 UTF-8 | 以 UTF-8 无 BOM 重写 |
+| 面板状态栏的 `Project` 显示 `%E4%…` | 旧版面板直接显示了 URI 编码的工程文件名 | 保存工程并退出 AE，在仓库根目录运行 `git pull --ff-only`，按 §3.2 重装 CEP 面板。重启 AE 后打开中文名工程，确认状态栏显示原文件名。此修复随面板 1.0.1 提供。 |
 | 中文变 `%E4%B8%AD` 或乱码 | 面板版本与 server 编码约定不一致 | 用本仓库的 `host.jsx` 重装面板（§3.2） |
 | 扩展菜单里没有 AE-MCP | 未开 PlayerDebugMode / 未重启 AE / AE 版本 < 24 | 重跑安装脚本并冷启动 AE |
 | `property not found` | 属性路径拼写、或 AE 语言版本差异 | 先 `get_layer_info` / `list_layers` 看真实结构 |
